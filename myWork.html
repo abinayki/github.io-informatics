@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Work | Arya</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" defer></script>
+    <script src="sketch.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="index.html">Arya</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="my-work.html" aria-current="page">My Work</a>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="eyebrow">A few things I’ve made</p>
+        <h1 id="page-title">My Work</h1>
+        <p>Here are a few projects that bring together data, creative coding, and music.</p>
+      </section>
+
+      <div class="my-work">
+        <article class="work-card">
+          <div class="card-copy">
+            <p class="project-type">Data visualization</p>
+            <h2>Sherlock Episode Data</h2>
+            <p>These charts look at episode ratings and descriptions from <em>Sherlock</em>. They show the distribution of ratings, how ratings change across episodes, and how often selected words appear in episode summaries.</p>
+          </div>
+          <div class="chart-gallery">
+            <figure>
+              <img src="upload/01_episode_ratings.png" alt="Bar chart showing the distribution of Sherlock episode ratings, mostly between 7.5 and 8.5">
+              <figcaption>Episode ratings</figcaption>
+            </figure>
+            <figure>
+              <img src="upload/02_ratings_over_time.png" alt="Line chart showing Sherlock episode ratings in episode order, generally between 7 and 9">
+              <figcaption>Ratings by episode order</figcaption>
+            </figure>
+            <figure>
+              <img src="upload/03_summary_words.png" alt="Bar chart comparing the frequency of selected words in Sherlock episode descriptions">
+              <figcaption>Words in episode descriptions</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="card-copy">
+            <p class="project-type">Creative coding · p5.js</p>
+            <h2>Generative Marks</h2>
+            <p>A small generative drawing made from dots and short bars in a muted palette. Click the sketch to create a new arrangement.</p>
+          </div>
+          <div id="sketch-holder" class="sketch-holder" aria-label="Interactive generative drawing. Click inside to make a new pattern."></div>
+          <details class="code-details">
+            <summary>View the sketch code</summary>
+            <pre><code>const COLS = 18;
+const ROWS = 8;
+const GAP = 35;
+
+function setup() {
+  const canvas = createCanvas(760, 400);
+  canvas.parent("sketch-holder");
+  noLoop();
+}
+
+function draw() {
+  background("#f2eee3");
+  for (let row = 0; row &lt; ROWS; row++) {
+    for (let col = 0; col &lt; COLS; col++) {
+      if (random() &lt; 0.14) continue;
+      const x = 75 + col * GAP;
+      const y = 80 + row * GAP;
+      const mark = floor(random(3));
+      noStroke();
+      fill(mark === 2 ? "#c97855" : "#344c56");
+      if (mark === 0) {
+        circle(x, y, 5);
+      } else if (mark === 1) {
+        rect(x - 2, y - 7, 4, 14, 2);
+      } else {
+        rect(x - 7, y - 2, 14, 4, 2);
+      }
+    }
+  }
+}
+
+function mousePressed() {
+  redraw();
+}</code></pre>
+          </details>
+        </article>
+
+        <article class="work-card">
+          <div class="card-copy">
+            <p class="project-type">Music · Strudel</p>
+            <h2>Cold Geometry</h2>
+            <p>An experimental beat built with layered percussion, bass, and sustained notes. Open the shared Strudel script to listen to it or explore the pattern.</p>
+            <a class="project-link" href="https://strudel.cc/#Ly8gUHJlYmFrZSBzY3JpcHQKLy8KLy8gVGhpcyBpcyBjb2RlIHRoYXQgaXMgbG9hZGVkIGJlZm9yZSB5b3VyIHBhdHRlcm4gaXMgcnVuLgovLyBZb3UgY2FuIHVzZSBpdCB0byBkZWZpbmUgY3VzdG9tIGZ1bmN0aW9ucyB0byB1c2UgaW4gYW55IHBhdHRlcm4uCi8vIAovLyBUaGlzIGlzIGFuIGluaXRpYWwgZXhhbXBsZSBzY3JpcHQuIFlvdSBjYW4gZWRpdCBpdCB0byBhZGQgCi8vIHlvdXIgb3duIGZ1bnRpb25zLgovLwovLyBUbyB1c2UgYSBzY3JpcHQgc2hhcmVkIGJ5IHNvbWUgb3RoZXIgdXNlciB5b3UgY2FuIHVzZQovLyB0aGUgaW1wb3J0LWJ1dHRvbiBvciBwYXN0ZSB0aGUgc2NyaXB0IGluIHRoaXMgZWRpdG9yLgoKY29uc3QgcmF0Y2hldCA9IHJlZ2lzdGVyKCdyYXRjaGV0JywgKHBhdCkgPT4gcGF0LnNvbWV0aW1lcyhwbHkoMikpKQoKLy8gRklOQUwgU0hBUkUgTElOSzogcGFzdGUgaXQgaGVyZSBhZnRlciBjbGlja2luZyBTaGFyZSBpbiBTdHJ1ZGVsCi8vICJDb2xkIEdlb21ldHJ5IiAtIHJldmlzZWQgcmVxdWlyZW1lbnQtZmlyc3QgdmVyc2lvbgpzZXRjcG0oODIvNCkKCi8vIFRSQUNLIDE6IEtJQ0sgKyBTTkFSRSBQRVJDVVNTSU9OCi8vIFVzZXMgcmVzdHMgKH4pLCBzdWJkaXZpc2lvbnMgKFtdKSwgYWx0ZXJuYXRpb24gKDw%2BKSwgYW5kIHNpbXVsdGFuZW91cyBwYXR0ZXJucyAoLCkKJDogcygiPFtiZCB%2BIFtiZCB%2BXSB%2BXSBbYmQgfiBbfiBiZF0gYmRdPiwgfiBzZCB%2BIDxzZCBjcD4iKQogIC5iYW5rKCJSb2xhbmRUUjkwOSIpCiAgLmdhaW4oLjgyKQogIC5yb29tKC4wOCkKCi8vIFRSQUNLIDI6IEFMVEVSTkFUSU5HIEhJLUhBVCBQRVJDVVNTSU9OCi8vIFVzZXMgcmVwZXRpdGlvbiAoKiksIHJlc3RzLCBzdWJkaXZpc2lvbnMsIGFuZCBjeWNsZS10by1jeWNsZSB2YXJpYXRpb24KJDogcygiPFtoaCB%2BIGhoIFtoaCBvaF1dIFtoaCoyIH4gW34gaGhdIGhoXT4iKQogIC5iYW5rKCJSb2xhbmRUUjkwOSIpCiAgLmdhaW4oIjwuMzQgLjQ2PiIpCiAgLnBhbigiPC4yNSAuNzU%2BIikKICAubHBmKCI8NTUwMCA3NTAwPiIpCgovLyBUUkFDSyAzOiBTQ0FMRS1ERUdSRUUgQkFTUyArIE5VTUVSSUNBTCBPUEVSQVRJT04KLy8gVGhpcyBjaGFpbiB2aXNpYmx5IGV4Y2VlZHMgdGhlIDMtZWxlbWVudCByZXF1aXJlbWVudAokOiBuKCIwIH4gWzAgMl0gPDMgND4iLmFkZCgiPDAgMCAtMSAyPiIpKQogIC5zY2FsZSgiRDI6bWlub3IiKQogIC5zb3VuZCgic2F3dG9vdGgiKQogIC5scGYoIjw0MjAgNjUwPiIpCiAgLnJlbGVhc2UoLjE4KQogIC5nYWluKC40NikKLy8gVFJBQ0sgNDogTkFNRUQtTk9URSBMRUFEIFdJVEggSEVMRCBOT1RFUwovLyBVc2VzIG5hbWVkIG5vdGVzLCBoZWxkIG5vdGVzIChfKSwgc3ViZGl2aXNpb25zLCByZXN0cywgYW5kIGFsdGVybmF0aW9uCg==Ly8gVFJBQ0sgNTogVEhSRUUgU0lNVUxUQU5FT1VTIFBBRCBWT0lDRVMKLy8gQ29tbWFzIG1ha2UgdGhyZWUgbmFtZWQt bm90ZSBwYXR0ZXJucyBwbGF5IGF0IHRoZSBzYW1lIHRpbWUKJDogbm90ZSgiPGQzIGJiMiBnMiBhMj4sIDxhMyBmMyBkMyBlMz4sIDxjNCBhMyBmMyBnMz4iKQogIC5zb3VuZCgic2F3dG9vdGgiKQogIC5hdHRhY2soLjYpCiAgLnJlbGVhc2UoMS42KQogIC5scGYoIjw3MDAgOTUwPiIpCiAgLnJvb20oLjc1KQogIC5nYWluKC4xMikKICAuc2xvdygyKQ%3D" target="_blank" rel="noopener noreferrer">Open Cold Geometry in Strudel <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer"><a href="index.html">Back to About</a></footer>
+  </body>
+</html>
